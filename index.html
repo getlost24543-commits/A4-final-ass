@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question</title>
+</head>
+<body>
+
+<p>Okay, you (and Gemini) actually made it all the way here. One last decode:</p>
+<p><strong>pzIbqTIao3DtMJVtLJ5hLKp=</strong></p>
+
+<button onclick="choose('8472')">Yes</button>
+<button onclick="choose('3195')">No</button>
+
+<p id="thought"></p>
+<button id="copyBtn" onclick="copyCode()" style="display:none;">Copy</button>
+<span id="copiedMsg"></span>
+
+<script>
+let currentCode = "";
+
+function choose(code) {
+  currentCode = code;
+  document.getElementById("thought").textContent =
+    "TikTok မှာ ဒီ thought ကိုရေးလိုက် : " + code;
+  document.getElementById("copyBtn").style.display = "inline-block";
+  document.getElementById("copiedMsg").textContent = "";
+}
+
+function copyCode() {
+  if (!currentCode) return;
+  const done = () => {
+    document.getElementById("copiedMsg").textContent = " Copied!";
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(currentCode).then(done).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+
+  function fallbackCopy() {
+    const ta = document.createElement("textarea");
+    ta.value = currentCode;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    done();
+  }
+}
+</script>
+
+</body>
+</html>
